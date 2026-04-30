@@ -1,0 +1,166 @@
+:root {
+  --main-color: #ff7eb3;
+  --secondary-color: #7ecbff;
+  --text-color: #333;
+}
+
+/* Базовые стили */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text-color);
+}
+
+/* HEADER */
+.header {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(90deg, var(--secondary-color), var(--main-color));
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.header a:hover {
+  opacity: 0.7;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f9f9f9;
+}
+
+.hero button {
+  padding: 10px 20px;
+  background: var(--main-color);
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.hero button:hover {
+  transform: scale(1.1);
+}
+
+/* ABOUT */
+.about {
+  padding: 40px;
+  text-align: center;
+}
+
+/* SERVICES */
+.services {
+  padding: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.card {
+  padding: 20px;
+  background: var(--secondary-color);
+  text-align: center;
+  position: relative;
+}
+
+/* псевдоэлемент */
+.card::before {
+  content: "🐱";
+  position: absolute;
+  top: -10px;
+  right: -10px;
+}
+
+/* nth-child */
+.card:nth-child(2) {
+  background: var(--main-color);
+}
+
+/* CONTACT */
+.contact {
+  padding: 40px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: auto;
+}
+
+input, textarea {
+  margin: 10px 0;
+  padding: 10px;
+  border: 2px solid #ccc;
+  transition: 0.3s;
+}
+
+/* focus */
+input:focus, textarea:focus {
+  border-color: var(--main-color);
+}
+
+/* valid / invalid */
+input:valid {
+  border-color: green;
+}
+
+input:invalid {
+  border-color: red;
+}
+
+button {
+  padding: 10px;
+  background: var(--secondary-color);
+  border: none;
+  cursor: pointer;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #222;
+  color: white;
+}
+
+/* АНИМАЦИЯ */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.hero {
+  animation: fadeIn 1.5s ease-in;
+}
+
+/* АДАПТИВ */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    flex-direction: column;
+  }
+}
